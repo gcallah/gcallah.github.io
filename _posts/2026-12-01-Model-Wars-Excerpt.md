@@ -82,7 +82,7 @@ Finally, what about "Pimper's Paradise"? How in the world could this song
 criticizing the high life be part of a message that Meridian wanted to send out
 to the Compact? Here are some lyrics from the song, in case you don't know it:
 
-> She love to party, have a good time  
+> She loves to party, have a good time  
 > She looks so hearty, feeling fine  
 > She loves to smoke, sometime shiftin' coke  
 > She'll be laughin' when there ain't no joke  
