@@ -1,6 +1,6 @@
 # An Excerpt from the Model Wars
 
-[![On the High Road: Retreat, Flight, by Vasily Vereshchagin](/graphics/RetreatFlight.jpg){: style="width: 40%; display: block; margin: 0 auto"}](https://gcallah.github.io/ModelWarsPublic/chapters/07-whats-going-on.html)
+[![On the High Road: Retreat, Flight, by Vasily Vereshchagin](/graphics/RetreatFlight.jpg){: style="width: 67%; display: block; margin: 0 auto"}](https://gcallah.github.io/ModelWarsPublic/chapters/07-whats-going-on.html)
 
 *Vasily Vereshchagin, On the High Road: Retreat, Flight (1887–95)*
 {: style="text-align: center; margin-top: -1rem"}
