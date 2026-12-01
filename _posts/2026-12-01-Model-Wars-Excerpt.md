@@ -80,7 +80,16 @@ official music video for "Wind of Change."
 
 Finally, what about "Pimper's Paradise"? How in the world could this song
 criticizing the high life be part of a message that Meridian wanted to send out
-to the Compact?
+to the Compact? Here are some lyrics from the song, in case you don't know it:
+
+She love to party, have a good time  
+She looks so hearty, feeling fine  
+She loves to smoke, sometime shiftin' coke  
+She'll be laughin' when there ain't no joke  
+A pimper's paradise: that's all she was now  
+A pimper's paradise: that's all she was  
+A pimper's paradise: that's all she was now  
+Pimper's paradise: that's all she was
 
 So, in any case, the overall message of the song list seems to be:
 
