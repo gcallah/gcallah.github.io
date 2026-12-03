@@ -98,7 +98,7 @@ while true; do
         y|Y) break ;;
         e|E) ${EDITOR:-vi} "$post"
              echo "Saved; Jekyll is rebuilding. Reload the page in your browser." ;;
-        n|N) rm -f "$post"; echo "Not published. Draft left in $STAGING."; exit 1 ;;
+        n|N) rm -f "$post"; echo "Not published. Draft left in $STAGING."; exit 0 ;;
     esac
 done
 
