@@ -39,26 +39,40 @@ post=_posts/$today-$title.md
 url="http://localhost:$PORT/blog/${today//-//}/$title/"
 
 # ---- checks ---------------------------------------------------------------
-if grep -q '\[IMAGE' "$draft"; then
-    echo "$name still has an [IMAGE ...] placeholder:"
-    grep -n '\[IMAGE' "$draft"
-    echo "Replace it with a real image (or ask Claude to), then re-run."
-    exit 1
-fi
 if [ -e "$post" ]; then
     echo "$post already exists; not overwriting."; exit 1
+fi
+cp "$draft" "$post"
+
+# [IMAGE FROM INTERNET ...] placeholders: fetch a free image from Wikimedia
+# Commons into graphics/ (replace it later if you want a better one)
+fetched=()
+if grep -qi '\[IMAGE *FROM *\(THE *\)\{0,1\}INTERNET' "$post"; then
+    echo "Finding images on Wikimedia Commons..."
+    if ! out=$(python3 -I _bin/fetch_image.py "$post"); then
+        rm -f "$post"; exit 1
+    fi
+    while IFS= read -r f; do [ -n "$f" ] && fetched+=("$f") && echo "  added $f"; done <<< "$out"
+fi
+discard() { rm -f "$post" ${fetched[@]+"${fetched[@]}"}; }
+
+if grep -q '\[IMAGE' "$post"; then
+    echo "$name still has an [IMAGE ...] placeholder:"
+    grep -n '\[IMAGE' "$post"
+    echo "Put that image in graphics/ and name it in the draft (or ask Claude to), then re-run."
+    discard; exit 1
 fi
 # every /graphics/ file referenced must exist with exactly that spelling
 # (macOS ignores case, GitHub Pages does not)
 missing=0
-for img in $(grep -o '/graphics/[^) "]*' "$draft" | sort -u); do
+for img in $(grep -o '/graphics/[^) "]*' "$post" | sort -u); do
     f=${img#/}
     if ! { git ls-files --error-unmatch "$f" >/dev/null 2>&1 \
            || ls "$(dirname "$f")" | grep -qxF "$(basename "$f")"; }; then
         echo "Missing image (check spelling/case): $f"; missing=1
     fi
 done
-[ $missing = 0 ] || exit 1
+[ $missing = 0 ] || { discard; exit 1; }
 
 # ---- preview --------------------------------------------------------------
 if [ ! -d vendor/bundle ]; then
@@ -72,7 +86,6 @@ if [ ! -d vendor/bundle ]; then
     PATH=$wrap:$PATH bundle install --quiet
 fi
 
-cp "$draft" "$post"
 site=$(mktemp -d)
 log=$site.log
 bundle exec jekyll serve --port "$PORT" -d "$site" >"$log" 2>&1 &
@@ -87,7 +100,7 @@ trap cleanup EXIT
 printf 'Building preview'
 for _ in $(seq 1 60); do
     if curl -s -o /dev/null -w '%{http_code}' "$url" | grep -q 200; then break; fi
-    if ! kill -0 $server 2>/dev/null; then echo; cat "$log"; rm -f "$post"; exit 1; fi
+    if ! kill -0 $server 2>/dev/null; then echo; cat "$log"; discard; exit 1; fi
     printf '.'; sleep 1
 done
 echo
@@ -101,12 +114,12 @@ while true; do
         y|Y) break ;;
         e|E) ${EDITOR:-vi} "$post"
              echo "Saved; Jekyll is rebuilding. Reload the page in your browser." ;;
-        n|N) rm -f "$post"; echo "Not published. Draft left in $STAGING."; exit 0 ;;
+        n|N) discard; echo "Not published. Draft left in $STAGING."; exit 0 ;;
     esac
 done
 
 # ---- publish --------------------------------------------------------------
-git add "$post"
+git add "$post" ${fetched[@]+"${fetched[@]}"}
 git commit -q -m "Add ${title//-/ } post"
 git push -q origin HEAD:master
 mkdir -p "$DONE"
