@@ -36,7 +36,7 @@ tell them apart: "I do not trust rings, my soldiers. I trust the fourth line."
 ## The Historian
 
 What is this ode that is sent out "each morning"? Why is it that no one can
-recite the fourth line except the soldiers of the caravan? Is it some sort of
+recite the fourth line except the soldiers of the Caravan? Is it some sort of
 shibboleth, perhaps some words in Arabic that are hard for outsiders to
 pronounce properly? But that seems too weak a security measure. How could it be
 that outsiders could not memorize this fourth line and recite it in a passable
