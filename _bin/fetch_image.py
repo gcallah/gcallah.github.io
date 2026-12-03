@@ -13,6 +13,7 @@ import html
 import json
 import os
 import re
+import ssl
 import sys
 import urllib.parse
 import urllib.request
@@ -20,6 +21,11 @@ import urllib.request
 API = "https://commons.wikimedia.org/w/api.php"
 UA = "gcallah-blog-image-fetch/1.0"
 WIDTH = 1200
+# python.org builds of Python don't trust the Mac's certificates until their
+# "Install Certificates" step is run, so use the system bundle directly.
+SYSTEM_CERTS = "/etc/ssl/cert.pem"
+CTX = ssl.create_default_context(
+    cafile=SYSTEM_CERTS if os.path.exists(SYSTEM_CERTS) else None)
 PLACEHOLDER = re.compile(r"\[IMAGE\s+FROM\s+(?:THE\s+)?INTERNET\b([^\]]*)\]", re.I)
 STOP = set("""a an the of in on at to for from with and or that which who shows
 showing show some way ways kind sort image picture photo photograph is are be
@@ -31,7 +37,7 @@ FREE = re.compile(r"^(public domain|pd|cc0|cc by(-sa)? [\d.]+( \w+)?)$", re.I)
 def get(params):
     url = API + "?" + urllib.parse.urlencode(dict(params, format="json"))
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=30) as r:
+    with urllib.request.urlopen(req, timeout=30, context=CTX) as r:
         return json.load(r)
 
 
@@ -84,7 +90,7 @@ def fill(desc):
         path = "graphics/" + camel(page["title"]) + ext
         req = urllib.request.Request(ii.get("thumburl") or ii["url"],
                                      headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=60) as r, open(path, "wb") as f:
+        with urllib.request.urlopen(req, timeout=60, context=CTX) as r, open(path, "wb") as f:
             f.write(r.read())
         title = text(meta, "ObjectName") or re.sub(r"\.\w+$", "", page["title"][5:])
         artist = text(meta, "Artist")
