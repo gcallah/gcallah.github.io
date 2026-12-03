@@ -41,8 +41,6 @@ Here’s what we’re doing about it:
 
 ### Historian
 
-Notes:
-
 So here we have two consecutive messages purportedly from Meridian, the second
 one asserting that the first one is not actually from Meridian. But perhaps it
 was the first one that was actually from Meridian, and the message disavowing
