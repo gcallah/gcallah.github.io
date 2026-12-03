@@ -24,12 +24,23 @@ You can also contribute to any of the courses and code projects. Please visit th
 ## Previewing locally:
 
 The `Gemfile` pins the same Jekyll and plugins GitHub Pages uses. It needs Homebrew's Ruby
-(`/usr/local/opt/ruby/bin`), not the macOS system Ruby. That Ruby is an Intel build, so native
-gems must be compiled for x86_64:
+(`/usr/local/opt/ruby/bin`), not the macOS system Ruby. That Ruby is an Intel (x86_64) build
+while `clang` defaults to arm64, so for the one-time install the compiler has to be wrapped to
+build x86_64 extensions (setting `CC` alone is not enough; mkmf's link checks still go arm64):
 
 ```
 export PATH=/usr/local/opt/ruby/bin:$PATH
+mkdir -p /tmp/x86cc
+for c in clang clang++ cc c++; do
+  printf '#!/bin/sh\nexec /usr/bin/%s -arch x86_64 "$@"\n' $c > /tmp/x86cc/$c; chmod +x /tmp/x86cc/$c
+done
 bundle config set --local path vendor/bundle
-CC="clang -arch x86_64" CXX="clang++ -arch x86_64" bundle install
+PATH=/tmp/x86cc:$PATH bundle install
+```
+
+After that, preview with:
+
+```
+export PATH=/usr/local/opt/ruby/bin:$PATH
 bundle exec jekyll serve      # then open http://localhost:4000
 ```
