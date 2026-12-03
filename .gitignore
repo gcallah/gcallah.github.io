@@ -6,3 +6,4 @@ _site
 README.html
 .jekyll-cache
 *~
+_posts/staging/
