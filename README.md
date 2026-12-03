@@ -21,3 +21,15 @@ The website serves as a collection of the work Gene Callahan has been doing as a
 ## Contribute:
 Contributors are welcomed to enhance the website. You can help with layout, content, broken links, or additional material.
 You can also contribute to any of the courses and code projects. Please visit the respect course/code project repo on Github to contribute to them. List of all projects maintained by Gene can be found [here](https://github.com/gcallah?tab=repositories)   
+## Previewing locally:
+
+The `Gemfile` pins the same Jekyll and plugins GitHub Pages uses. It needs Homebrew's Ruby
+(`/usr/local/opt/ruby/bin`), not the macOS system Ruby. That Ruby is an Intel build, so native
+gems must be compiled for x86_64:
+
+```
+export PATH=/usr/local/opt/ruby/bin:$PATH
+bundle config set --local path vendor/bundle
+CC="clang -arch x86_64" CXX="clang++ -arch x86_64" bundle install
+bundle exec jekyll serve      # then open http://localhost:4000
+```

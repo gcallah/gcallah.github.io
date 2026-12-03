@@ -7,3 +7,5 @@ README.html
 .jekyll-cache
 *~
 _posts/staging/
+vendor/
+.bundle/
