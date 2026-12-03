@@ -28,12 +28,15 @@ else
 fi
 [ -f "$draft" ] || { echo "No such draft: $draft"; exit 1; }
 name=$(basename "$draft")
-post=_posts/$name
+case $name in *.md) ;; *) echo "Draft must be a .md file: $name"; exit 1 ;; esac
 
-if ! [[ $name =~ ^([0-9]{4})-([0-9]{2})-([0-9]{2})-(.+)\.md$ ]]; then
-    echo "Draft name must look like YYYY-MM-DD-Title.md: $name"; exit 1
-fi
-url="http://localhost:$PORT/blog/${BASH_REMATCH[1]}/${BASH_REMATCH[2]}/${BASH_REMATCH[3]}/${BASH_REMATCH[4]}/"
+# The post is dated today; any date already on the draft's name is replaced.
+title=${name%.md}
+if [[ $title =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}-(.+)$ ]]; then title=${BASH_REMATCH[1]}; fi
+title=${title// /-}
+today=$(date +%Y-%m-%d)
+post=_posts/$today-$title.md
+url="http://localhost:$PORT/blog/${today//-//}/$title/"
 
 # ---- checks ---------------------------------------------------------------
 if grep -q '\[IMAGE' "$draft"; then
@@ -104,7 +107,7 @@ done
 
 # ---- publish --------------------------------------------------------------
 git add "$post"
-git commit -q -m "Add ${BASH_REMATCH[4]//-/ } post"
+git commit -q -m "Add ${title//-/ } post"
 git push -q origin HEAD:master
 mkdir -p "$DONE"
 mv "$draft" "$DONE/"

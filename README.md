@@ -47,8 +47,8 @@ bundle exec jekyll serve      # then open http://localhost:4000
 
 ## Publishing a post from drafts:
 
-Put a draft named `YYYY-MM-DD-Title.md` in `_drafts/` (gitignored; Jekyll never publishes `_drafts`), then run `make post`
-(or `make post DRAFT=<file>.md` if there are several). It refuses drafts that still have an
-`[IMAGE ...]` placeholder or point at a missing `/graphics/` file, opens a local preview in the
-browser, and asks `[y]es / [e]dit / [n]o`. On yes it commits and pushes the post to master and moves
-the draft to `_drafts/completed/`.
+Put a draft named `Title.md` in `_drafts/` (gitignored; Jekyll never publishes `_drafts`), then run
+`make post` (or `make post DRAFT=<file>.md` if there are several). The post is dated today
+automatically. It refuses drafts that still have an `[IMAGE ...]` placeholder or point at a missing
+`/graphics/` file, opens a local preview in the browser, and asks `[y]es / [e]dit / [n]o`. On yes it
+commits and pushes the post to master and moves the draft to `_drafts/completed/`.
