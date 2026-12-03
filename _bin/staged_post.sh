@@ -1,10 +1,10 @@
 #!/bin/bash
-# Publish a blog post from _posts/staging: check it, preview it locally,
+# Publish a blog post from _drafts: check it, preview it locally,
 # ask for approval, then commit + push to master and move the draft to
-# _posts/staging/completed.  Run via `make post` (or `make post DRAFT=file.md`).
+# _drafts/completed.  Run via `make post` (or `make post DRAFT=file.md`).
 set -euo pipefail
 
-STAGING=_posts/staging
+STAGING=_drafts
 DONE=$STAGING/completed
 PORT=${PORT:-4000}
 RUBY_BIN=/usr/local/opt/ruby/bin

@@ -6,6 +6,6 @@ _site
 README.html
 .jekyll-cache
 *~
-_posts/staging/
+_drafts/
 vendor/
 .bundle/
