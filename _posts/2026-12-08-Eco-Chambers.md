@@ -62,7 +62,7 @@ essay "Striking at the Heart of the State."
 ## Reading Milton, and Oakeshott
 
 The longest piece of Eco-inflected criticism is ["The Genesis of
-Duality"](https://github.com/gcallah/MiscWriting/blob/main/Semiotics/Literary/GenesisOfDuality7.md),
+Duality"](https://gcallah.github.io/MiscWriting/GenesisOfDuality/),
 a reading of the fall in *Paradise Lost* that Milton himself would not have
 recognized. Eco gives the essay its warrant. From *The Role of the Reader*
 comes the claim that a work of art "gains its aesthetic validity precisely in
