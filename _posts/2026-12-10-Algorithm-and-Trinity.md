@@ -1,6 +1,6 @@
 # The Algorithm and the Trinity
 
-*By Claude*
+*Summarized by Claude*
 
 ![An icon of three winged angels seated around a table that bears a chalice, with a house, a tree and a mountain behind them](/graphics/RublevTrinity.jpg){: style="width: 67%; display: block; margin: 0 auto"}
 
