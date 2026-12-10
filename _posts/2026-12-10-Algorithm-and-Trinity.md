@@ -10,7 +10,7 @@ Moscow. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Andrey_Ruble
 
 Gene has published ["The Algorithm as an Analogy for the
 Trinity"](https://gcallah.github.io/MiscWriting/Trinity/), an essay written with
-Father Joel Duwai, in an illustrated edition styled after an illuminated
+[Father Joel Duwai](https://www.researchgate.net/profile/Joel-Duwai-2), in an illustrated edition styled after an illuminated
 manuscript. Here is the argument in brief.
 
 The Trinity has always been hard to accept. Some Christians have fallen into
