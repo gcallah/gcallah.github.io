@@ -47,13 +47,23 @@ img {
     vertical-align: middle;
 }
 
-/* Blog post images: at most 67% of the column wide and 480px tall, so tall
-   (portrait) pictures don't dominate the page. Overrides the inline
-   width: 67% that posts give their images, keeping the aspect ratio. */
+/* Blog post images: at most 67% of the column wide, and never so tall that
+   the reader can't also see some text above or below the picture, even on a
+   phone. Height is capped at 480px or 60% of the window height, whichever is
+   smaller (the media query is min(480px, 60vh) without needing CSS min(),
+   which the GitHub Pages Sass compiler may reject). width: auto overrides the
+   inline width: 67% that posts give their images, so the aspect ratio is kept
+   and a tall picture may end up narrower than 67%. */
 .prose img {
     width: auto !important;
     max-width: 67%;
     max-height: 480px;
+}
+
+@media screen and (max-height: 800px) {
+    .prose img {
+        max-height: 60vh;
+    }
 }
 
 
