@@ -47,6 +47,15 @@ img {
     vertical-align: middle;
 }
 
+/* Blog post images: at most 67% of the column wide and 480px tall, so tall
+   (portrait) pictures don't dominate the page. Overrides the inline
+   width: 67% that posts give their images, keeping the aspect ratio. */
+.prose img {
+    width: auto !important;
+    max-width: 67%;
+    max-height: 480px;
+}
+
 
 
 /**
