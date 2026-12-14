@@ -1,17 +1,8 @@
+---
+---
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Gene Callahan: Homepage</title>
-        <meta name="description"
-              content="Gene Callahan: software engineer, political theorist, and teacher of computer science and politics.">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap"
-              rel="stylesheet">
-        <link href="style.css" rel="stylesheet" type="text/css"/>
-    </head>
+    {% include head.html title="Gene Callahan: Homepage" description="Gene Callahan: software engineer, political theorist, and teacher of computer science and politics." %}
 
     <body>
         <header class="hero">
@@ -140,13 +131,6 @@
 
         </main>
 
-        <footer class="site-footer">
-            <p>
-                Background:
-                <a href="https://commons.wikimedia.org/wiki/File:Indrasnet.jpg">Indra&rsquo;s Net</a>
-                by Schnerf, via Wikimedia Commons,
-                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>.
-            </p>
-        </footer>
+        {% include footer.html %}
     </body>
 </html>

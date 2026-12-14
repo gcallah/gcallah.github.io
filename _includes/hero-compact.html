@@ -1,0 +1,14 @@
+<header class="hero hero-compact">
+    <div class="hero-inner">
+        <img class="portrait" src="{{ '/graphics/GeneSmall.jpg' | relative_url }}"
+             alt="Photo of Gene Callahan">
+        <div class="hero-text">
+            <h1>{{ include.heading }}</h1>
+            <nav class="hero-nav">
+                <a href="{{ '/' | relative_url }}">&larr; Home</a>
+                <a href="{{ '/blog/' | relative_url }}">Blog</a>
+                <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+            </nav>
+        </div>
+    </div>
+</header>
