@@ -50,8 +50,7 @@ And here I had a novel conception of how to write a novel; or at least, I
 suspect it is novel: I decided that I would "play" the historian, and since the
 historian was to be looking at the output of AI models, I would use AI to
 generate that output. So I fed Claude my basic plot idea; who the major players
-in the war were to be (they would follow Samuel Huntington's "clash of
-civilizations" schema); and layers and layers of references that would occur in
+in the war were to be; and layers and layers of references that would occur in
 the output of the various models. Then I told Claude to create a history of what
 *really* happened in the Model Wars, as opposed to what propaganda people were
 fed. I said that the various layers of references I had fed in had to act as
