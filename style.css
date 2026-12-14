@@ -318,15 +318,16 @@ a {
 /* Images in posts: centered, at most 67% of the column wide, and never so tall
    that the reader can't also see some text above or below the picture, even on
    a phone: at most 480px, or 60% of the window height on short screens.
-   width: auto !important overrides the inline width: 67% that posts give their
-   images, so the aspect ratio is kept and a tall picture may end up narrower
-   than 67%. */
+   A width set inline on an image (posts usually use 67%, some smaller) still
+   applies; object-fit keeps the picture's proportions when the height cap
+   kicks in, instead of squashing it. */
 .prose img {
     display: block;
     max-width: 67%;
     max-height: 480px;
-    width: auto !important;
+    width: auto;
     height: auto;
+    object-fit: contain;
     margin: 1.5rem auto;
     border-radius: 6px;
 }
