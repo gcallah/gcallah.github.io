@@ -26,6 +26,11 @@ dropped a bowling ball on the roof.
 The sea near our house was great, because the water was extremely clear, and
 full of interesting fish, starfish, sea turtles, and more.
 
+There was a very nice church, only a hundred feet from the beach, where we went
+to mass on Sunday.
+
+![Inside the church near the beach in Martinique: a blue vaulted ceiling, a chandelier, stained-glass windows and the altar](/graphics/MartiniqueChurch.jpg){: style="width: 67%; display: block; margin: 0 auto"}
+
 We took a ride up into the mountains one day, into cloud forest. Because the
 mountains are often in the clouds, the forest is very lush.
 
