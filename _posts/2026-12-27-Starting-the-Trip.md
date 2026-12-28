@@ -1,3 +1,6 @@
+---
+title: "Starting the Trip"
+---
 # Starting the Trip
 
 We are off to an interesting start. We got a text today saying, "Sorry, your flight from Charlotte to Atlanta has been canceled due to lack of flight crew."
