@@ -1,5 +1,6 @@
 ---
 title: "Our Car Ride to Atlanta"
+date: 2026-12-27 20:00:00 -0500
 ---
 # Our Car Ride to Atlanta
 
